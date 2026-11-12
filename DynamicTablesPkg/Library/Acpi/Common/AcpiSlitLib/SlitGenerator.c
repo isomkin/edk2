@@ -550,7 +550,7 @@ BuildSlitTable (
 */
 STATIC
 CONST
-ACPI_TABLE_GENERATOR  SpmiGenerator = {
+ACPI_TABLE_GENERATOR  SlitGenerator = {
   // Generator ID
   CREATE_STD_ACPI_TABLE_GEN_ID (EStdAcpiTableIdSlit),
   // Generator Description
@@ -595,7 +595,7 @@ AcpiSlitLibConstructor (
 {
   EFI_STATUS  Status;
 
-  Status = RegisterAcpiTableGenerator (&SpmiGenerator);
+  Status = RegisterAcpiTableGenerator (&SlitGenerator);
   DEBUG ((DEBUG_INFO, "SLIT: Register Generator. Status = %r\n", Status));
   ASSERT_EFI_ERROR (Status);
   return Status;
@@ -619,7 +619,7 @@ AcpiSlitLibDestructor (
 {
   EFI_STATUS  Status;
 
-  Status = DeregisterAcpiTableGenerator (&SpmiGenerator);
+  Status = DeregisterAcpiTableGenerator (&SlitGenerator);
   DEBUG ((DEBUG_INFO, "SLIT: Deregister Generator. Status = %r\n", Status));
   ASSERT_EFI_ERROR (Status);
   return Status;
