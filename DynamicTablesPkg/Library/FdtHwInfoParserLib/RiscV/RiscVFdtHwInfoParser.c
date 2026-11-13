@@ -8,6 +8,7 @@
 
 #include <Library/FdtLib.h>
 #include "FdtHwInfoParser.h"
+#include "Numa/NumaParser.h"
 #include "Pci/PciConfigSpaceParser.h"
 #include "Serial/SerialPortParser.h"
 #include "Intc/RiscVIntcParser.h"
@@ -27,7 +28,8 @@ STATIC CONST FDT_HW_INFO_PARSER_FUNC  HwInfoParserTable[] = {
   RiscVIntcDispatcher,
   RiscVTimerDispatcher,
   PciConfigInfoParser,
-  SerialPortDispatcher
+  SerialPortDispatcher,
+  NumaInfoParser
 };
 
 /** Main dispatcher: sequentially call the parsers/dispatchers
