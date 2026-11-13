@@ -66,12 +66,17 @@ TokenMapperAddObject (
   // Point inside the finalized array.
   CmObjDesc->Data = Data;
 
-  // Only EArchCommonObjCmRef CmObj can be added as
-  // arrays (more than 1 elements).
+  // Only EArchCommonObjCmRef, EArchCommonObjProximityDomainRelationInfo
+  // and EArmObjIdMappingArray CmObj can be added as arrays (more than 1
+  // elements).
   if ((GET_CM_NAMESPACE_ID (ObjectId) == EObjNameSpaceArchCommon) &&
       (GET_CM_OBJECT_ID (ObjectId) == EArchCommonObjCmRef))
   {
     CmObjDesc->Count = Size / sizeof (CM_ARCH_COMMON_OBJ_REF);
+  } else if ((GET_CM_NAMESPACE_ID (ObjectId) == EObjNameSpaceArchCommon) &&
+             (GET_CM_OBJECT_ID (ObjectId) == EArchCommonObjProximityDomainRelationInfo))
+  {
+    CmObjDesc->Count = Size / sizeof (CM_ARCH_COMMON_PROXIMITY_DOMAIN_RELATION_INFO);
   } else if ((GET_CM_NAMESPACE_ID (ObjectId) == EObjNameSpaceArm) &&
              (GET_CM_OBJECT_ID (ObjectId) == EArmObjIdMappingArray))
   {

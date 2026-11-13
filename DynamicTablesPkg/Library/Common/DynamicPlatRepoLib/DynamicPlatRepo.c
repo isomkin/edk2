@@ -147,7 +147,8 @@ DynPlatRepoAddObject (
 
   // Check the CmObjDesc:
   //  - only Arm objects and Arch Common objects are supported for now.
-  //  - only EArchCommonObjCmRef objects can be added as arrays.
+  //  - only EArchCommonObjCmRef and EArchCommonObjProximityDomainRelationInfo
+  //    objects can be added as arrays.
   if ((CmObjDesc->Size == 0) || (CmObjDesc->Count == 0)) {
     ASSERT (0);
     return EFI_INVALID_PARAMETER;
@@ -172,7 +173,9 @@ DynPlatRepoAddObject (
     ObjList = &This->RiscVCmObjList[ObjId];
   } else if (EObjNameSpaceArchCommon == NamespaceId) {
     if ((ObjId >= EArchCommonObjMax) ||
-        ((CmObjDesc->Count > 1)  && (ObjId != EArchCommonObjCmRef)))
+        ((CmObjDesc->Count > 1) &&
+         (ObjId != EArchCommonObjCmRef) &&
+         (ObjId != EArchCommonObjProximityDomainRelationInfo)))
     {
       ASSERT (0);
       return EFI_INVALID_PARAMETER;
@@ -301,12 +304,14 @@ GroupCmObjNodes (
 
     if ((CmObjDesc->Count != 1) &&
         ((NamespaceId != EObjNameSpaceArchCommon) ||
-         (ObjIndex != EArchCommonObjCmRef)) &&
+         ((ObjIndex != EArchCommonObjCmRef) &&
+          (ObjIndex != EArchCommonObjProximityDomainRelationInfo))) &&
         ((NamespaceId != EObjNameSpaceArm) ||
          (ObjIndex != EArmObjIdMappingArray)))
     {
       // We expect each descriptor to contain an individual object.
-      // EArchCommonObjCmRef objects are counted as groups, so +1 as well.
+      // EArchCommonObjCmRef and EArchCommonObjProximityDomainRelationInfo
+      // objects are counted as groups, so +1 as well.
       ASSERT (0);
       return EFI_INVALID_PARAMETER;
     }
